@@ -10,6 +10,7 @@ interface AuthContextValue {
   isSuperAdmin: boolean;
   login: (identifier: string, password: string) => Promise<AuthenticatedUser>;
   loginWithGoogle: (idToken: string) => Promise<AuthenticatedUser>;
+  loginWithOtp: (mobileNumber: string, otp: string) => Promise<AuthenticatedUser>;
   logout: () => Promise<void>;
   refreshIdentity: () => Promise<void>;
 }
@@ -68,6 +69,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return handleAuthSuccess(res);
   };
 
+  const loginWithOtp = async (mobileNumber: string, otp: string) => {
+    const res = await authApi.verifyOtp(mobileNumber, otp, 'LOGIN');
+    if (!res.verified || !res.loginSession) {
+      throw new Error(res.message || 'OTP verification failed');
+    }
+    return handleAuthSuccess(res.loginSession);
+  };
+
   const logout = async () => {
     const tokens = getStoredTokens();
     try {
@@ -86,7 +95,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const isAdmin = Boolean(user?.roles?.some((r) => ADMIN_ROLES.has(r)));
 
   return (
-    <AuthContext.Provider value={{ user, loading, isAdmin, isSuperAdmin, login, loginWithGoogle, logout, refreshIdentity }}>
+    <AuthContext.Provider value={{ user, loading, isAdmin, isSuperAdmin, login, loginWithGoogle, loginWithOtp, logout, refreshIdentity }}>
       {children}
     </AuthContext.Provider>
   );

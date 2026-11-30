@@ -26,3 +26,8 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
+
+goldenlife:
+  auth:
+    otp:
+      demo-echo-enabled: ${OTP_DEMO_ECHO:true}

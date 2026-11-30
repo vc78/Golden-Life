@@ -33,15 +33,15 @@ export const authApi = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
-  sendOtp: (identifier: string, purpose: string) =>
-    apiRequest<{ challengeId: string; maskedDestination: string }>('/api/v1/auth/otp/send', {
+  sendOtp: (mobileNumber: string, purpose: 'LOGIN' | 'REGISTRATION' | 'MOBILE_VERIFICATION' | 'PASSWORD_RESET') =>
+    apiRequest<{ purpose: string; maskedDestination: string; expiresInSeconds: number; message: string; demoOtpCode?: string }>('/api/v1/auth/otp/send', {
       method: 'POST',
-      body: JSON.stringify({ identifier, purpose }),
+      body: JSON.stringify({ mobileNumber, purpose }),
     }),
-  verifyOtp: (identifier: string, otpCode: string, purpose: string) =>
-    apiRequest<{ verified: boolean }>('/api/v1/auth/otp/verify', {
+  verifyOtp: (mobileNumber: string, otp: string, purpose: 'LOGIN' | 'REGISTRATION' | 'MOBILE_VERIFICATION' | 'PASSWORD_RESET') =>
+    apiRequest<{ verified: boolean; purpose: string; message: string; loginSession?: LoginResponse }>('/api/v1/auth/otp/verify', {
       method: 'POST',
-      body: JSON.stringify({ identifier, otpCode, purpose }),
+      body: JSON.stringify({ mobileNumber, otp, purpose }),
     }),
   me: () => apiRequest<AuthenticatedUser>('/api/v1/auth/me'),
   logout: (refreshToken?: string) =>

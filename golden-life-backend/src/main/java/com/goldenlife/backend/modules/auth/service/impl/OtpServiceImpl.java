@@ -37,6 +37,10 @@ import com.goldenlife.backend.modules.user.repository.UserRepository;
 import com.goldenlife.backend.modules.user.service.UserAuthIntegrationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,6 +63,8 @@ public class OtpServiceImpl implements OtpService {
     private final AuthSecurityProperties properties;
     private final AuthSecurityAuditService auditService;
     private final AuthMapper authMapper;
+    private final Environment environment;
+    private final boolean demoEchoEnabled;
 
     public OtpServiceImpl(
             UserOtpRepository otpRepository,
@@ -72,6 +78,26 @@ public class OtpServiceImpl implements OtpService {
             AuthSecurityAuditService auditService,
             AuthMapper authMapper
     ) {
+        this(otpRepository, userRepository, userAuthIntegrationService, passwordEncoder,
+                otpDeliveryGateway, jwtTokenService, sessionService, properties,
+                auditService, authMapper, null, false);
+    }
+
+    @Autowired
+    public OtpServiceImpl(
+            UserOtpRepository otpRepository,
+            UserRepository userRepository,
+            UserAuthIntegrationService userAuthIntegrationService,
+            PasswordEncoder passwordEncoder,
+            OtpDeliveryGateway otpDeliveryGateway,
+            JwtTokenService jwtTokenService,
+            SessionService sessionService,
+            AuthSecurityProperties properties,
+            AuthSecurityAuditService auditService,
+            AuthMapper authMapper,
+            Environment environment,
+            @Value("${goldenlife.auth.otp.demo-echo-enabled:false}") boolean demoEchoEnabled
+    ) {
         this.otpRepository = otpRepository;
         this.userRepository = userRepository;
         this.userAuthIntegrationService = userAuthIntegrationService;
@@ -82,6 +108,8 @@ public class OtpServiceImpl implements OtpService {
         this.properties = properties;
         this.auditService = auditService;
         this.authMapper = authMapper;
+        this.environment = environment;
+        this.demoEchoEnabled = demoEchoEnabled;
     }
 
     @Override
@@ -158,6 +186,13 @@ public class OtpServiceImpl implements OtpService {
                 metadata
         );
 
+        String demoOtp = (demoEchoEnabled
+                && environment != null
+                && environment.acceptsProfiles(Profiles.of("dev"))
+                && !environment.acceptsProfiles(Profiles.of("prod")))
+                ? rawOtp
+                : null;
+
         return new OtpChallengeResponse(
                 request.purpose(),
                 maskMobile(mobile),
@@ -165,7 +200,8 @@ public class OtpServiceImpl implements OtpService {
                 properties.getOtp().getResendCooldownSeconds(),
                 delivery.dispatched(),
                 delivery.deliveryStatus(),
-                delivery.message()
+                delivery.message(),
+                demoOtp
         );
     }
 
