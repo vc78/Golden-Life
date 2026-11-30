@@ -1,0 +1,17 @@
+package com.goldenlife.backend.modules.delivery.enums;
+
+public enum TrackingEventType {
+    ASSIGNMENT_CREATED,
+    PICKUP_CONFIRMED,
+    PICKED_UP,
+    WAREHOUSE_DEPARTURE,
+    IN_TRANSIT,
+    LOCATION_UPDATED,
+    OUT_FOR_DELIVERY,
+    DELIVERY_ATTEMPTED,
+    DELIVERED,
+    DELIVERY_FAILED,
+    RETURN_INITIATED,
+    RETURNED_TO_WAREHOUSE,
+    OTHER
+}

@@ -1,0 +1,19 @@
+package com.goldenlife.backend.modules.payment.enums;
+
+public enum PaymentAuditActionType {
+    PAYMENT_CREATED,
+    PAYMENT_STATUS_CHANGED,
+    PAYMENT_VERIFIED,
+    PAYMENT_CAPTURED,
+    PAYMENT_FAILED,
+    REFUND_REQUESTED,
+    REFUND_APPROVED,
+    REFUND_REJECTED,
+    REFUND_PROCESSED,
+    WALLET_CREDITED,
+    WALLET_DEBITED,
+    WALLET_ADJUSTED,
+    RECONCILIATION_COMPLETED,
+    ADMIN_ACTION,
+    OTHER
+}

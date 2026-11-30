@@ -1,0 +1,16 @@
+package com.goldenlife.backend.modules.compliance.enums;
+
+public enum ComplianceAuditActionType {
+    FRAMEWORK_CREATED,
+    FRAMEWORK_UPDATED,
+    REQUIREMENT_CREATED,
+    REQUIREMENT_UPDATED,
+    ASSESSMENT_CREATED,
+    ASSESSMENT_COMPLETED,
+    EVIDENCE_UPLOADED,
+    EVIDENCE_VERIFIED,
+    ACTION_CREATED,
+    ACTION_UPDATED,
+    STATUS_CHANGED,
+    OTHER
+}
