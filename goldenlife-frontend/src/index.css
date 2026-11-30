@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  /* Official GoldenLife Brand Design System */
+  --color-background: #fffdf7;
+  --color-foreground: #20251f;
+
+  --color-surface: #f8f5ec;
+  --color-surface-elevated: #ffffff;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #20251f;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #20251f;
+
+  --color-primary: #14532d;
+  --color-primary-hover: #176b3a;
+  --color-primary-foreground: #fffdf7;
+
+  --color-secondary: #4d9b50;
+  --color-secondary-foreground: #ffffff;
+
+  --color-accent: #eaf3e9;
+  --color-accent-foreground: #14532d;
+
+  --color-gold: #d9a321;
+  --color-gold-luxury: #f2c14e;
+  --color-gold-hover: #a87513;
+  --color-gold-soft: #fbf5e4;
+  --color-gold-foreground: #5c4206;
+  --color-gold-border: #ead69e;
+
+  --color-muted: #f8f5ec;
+  --color-muted-foreground: #77796f;
+
+  --color-border: #e9e5d9;
+  --color-input: #dcd6c5;
+  --color-ring: #14532d;
+
+  --color-destructive: #b91c1c;
+  --color-destructive-foreground: #ffffff;
+
+  --color-success: #176b3a;
+  --color-warning: #a87513;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury GoldenLife Surfaces & Micro-Interactions */
+.gl-glass-header {
+  background: rgba(255, 253, 247, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(217, 163, 33, 0.16), 0 8px 24px -18px rgba(20, 83, 45, 0.18);
+}
+
+.gl-hero-mesh {
+  background-color: #fffdf7;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(242, 193, 78, 0.16) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(77, 155, 80, 0.12) 0px, transparent 45%),
+    radial-gradient(at 70% 88%, rgba(217, 163, 33, 0.1) 0px, transparent 50%),
+    linear-gradient(180deg, #fffdf7 0%, #f8f5ec 100%);
+}
+
+.gl-green-luxury {
+  background: linear-gradient(135deg, #14532d 0%, #176b3a 55%, #114424 100%);
+  box-shadow: 0 20px 45px -24px rgba(20, 83, 45, 0.55);
+}
+
+.gl-btn-gold {
+  background: linear-gradient(135deg, #f2c14e 0%, #d9a321 55%, #c48d16 100%);
+  color: #20251f;
+  box-shadow: 0 8px 20px -10px rgba(168, 117, 19, 0.65);
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.gl-btn-gold:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -10px rgba(168, 117, 19, 0.75);
+}
+
+.gl-card-luxury {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e9e5d9;
+  box-shadow:
+    0 1px 2px rgba(32, 37, 31, 0.03),
+    0 10px 28px -20px rgba(20, 83, 45, 0.18);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gl-card-luxury:hover {
+  transform: translateY(-3px);
+  border-color: rgba(217, 163, 33, 0.65);
+  box-shadow:
+    0 4px 10px rgba(32, 37, 31, 0.04),
+    0 20px 38px -20px rgba(20, 83, 45, 0.25);
+}
+
+.gl-gold-divider {
+  height: 2px;
+  width: 56px;
+  background: linear-gradient(90deg, #d9a321 0%, #f2c14e 60%, transparent 100%);
+  border-radius: 9999px;
+}
+
+.gl-hero-title {
+  font-size: clamp(2.15rem, 3.6vw + 1rem, 3.5rem);
+  line-height: 1.08;
+}
